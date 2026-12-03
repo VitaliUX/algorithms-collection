@@ -1,0 +1,126 @@
+/* ---------- Glass skin (Settings → Look → Glass) ----------
+   Frosted, translucent chrome and cards over soft colour fields taken from
+   the complexity-class palette. Applied with <html data-skin="glass">. */
+
+[data-skin='glass'] {
+  --paper: #f3f5f9;
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-2: rgba(255, 255, 255, 0.46);
+  --rule: rgba(23, 32, 44, 0.13);
+  --rule-soft: rgba(23, 32, 44, 0.07);
+  --ink-3: #56606f;
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --glass-shadow: 0 10px 34px rgba(30, 41, 64, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --glass-blur: blur(20px) saturate(160%);
+  --blob: 10%;
+  --mist: #9aa3b3;
+}
+[data-skin='glass'][data-theme='dark'] {
+  --paper: #0c1118;
+  --surface: rgba(30, 38, 52, 0.58);
+  --surface-2: rgba(44, 54, 72, 0.46);
+  --rule: rgba(255, 255, 255, 0.1);
+  --rule-soft: rgba(255, 255, 255, 0.06);
+  --ink-3: #8e99ac;
+  --glass-edge: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 10px 34px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --blob: 16%;
+  --mist: #5d6678;
+}
+
+/* The backdrop: a few large, faint, mostly grey fields ("mist") fixed behind
+   the page, so the glass has something to blur without turning colourful. */
+[data-skin='glass'] {
+  background: var(--paper);
+}
+[data-skin='glass'] body {
+  background: transparent;
+}
+[data-skin='glass'] body::before {
+  content: '';
+  position: fixed;
+  inset: -10vmax;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38vmax 38vmax at 12% 14%, color-mix(in srgb, color-mix(in srgb, var(--c-const) 45%, var(--mist)) var(--blob), transparent), transparent 70%),
+    radial-gradient(42vmax 42vmax at 88% 8%, color-mix(in srgb, color-mix(in srgb, var(--c-nlogn) 45%, var(--mist)) var(--blob), transparent), transparent 70%),
+    radial-gradient(36vmax 36vmax at 76% 82%, color-mix(in srgb, color-mix(in srgb, var(--c-exp) 45%, var(--mist)) var(--blob), transparent), transparent 70%),
+    radial-gradient(40vmax 40vmax at 18% 88%, color-mix(in srgb, color-mix(in srgb, var(--c-log) 45%, var(--mist)) var(--blob), transparent), transparent 70%);
+}
+
+/* Chrome and cards become frosted glass. */
+[data-skin='glass'] :is(
+    .topbar,
+    .sidebar-wrap,
+    .dialog,
+    .share-pop,
+    .stage-card,
+    .code-panel,
+    .vars,
+    .cost,
+    .linecost,
+    .measure,
+    .growth-hero,
+    .lane,
+    .race-lane,
+    .race-track,
+    .compare-controls,
+    .path-list a,
+    .more-list a,
+    .tech-index a,
+    .lb-demo,
+    .np-demo,
+    .lp-demo,
+    .master-verdict,
+    .review-card,
+    .quiz-q fieldset
+  ) {
+  background: var(--surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+[data-skin='glass'] .topbar {
+  border-bottom-color: var(--glass-edge);
+  box-shadow: none;
+}
+[data-skin='glass'] .sidebar-wrap {
+  border-right-color: var(--glass-edge);
+  box-shadow: none;
+}
+[data-skin='glass'] .dialog::backdrop {
+  background: rgba(15, 23, 42, 0.25);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+/* Small controls sit on glass already: a lighter, borderless fill. */
+[data-skin='glass'] :is(.icon-btn:not(.is-primary), .chip-btn:not(.is-on), .topbar-search, .search-combo, .speed select, .field select, .field input) {
+  background: var(--surface-2);
+  border-color: var(--glass-edge);
+}
+
+[data-skin='glass'] .search-combo:is(:focus-within, .is-open) {
+  background: var(--surface-solid);
+}
+
+/* Readers who ask for less transparency get the solid look. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-skin='glass'] {
+    --surface: #ffffff;
+    --surface-2: #f6f8fa;
+  }
+  [data-skin='glass'][data-theme='dark'] {
+    --surface: #171e27;
+    --surface-2: #1c2430;
+  }
+  [data-skin='glass'] body::before {
+    display: none;
+  }
+}
+@media print {
+  [data-skin='glass'] body::before {
+    display: none;
+  }
+}
